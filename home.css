@@ -1143,11 +1143,12 @@ th { background: #edf1f6; color: #394d69; }
   position: fixed;
   inset: 0;
   z-index: 100;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: 1rem;
-  background: rgba(16, 24, 32, .72);
-  backdrop-filter: blur(8px);
+  padding: 1.25rem;
+  background: var(--canvas);
+
 }
 .auth-screen[hidden] { display: none; }
 .auth-card {

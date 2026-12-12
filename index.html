@@ -24,7 +24,7 @@
   </div>
 </header>
 <p id="notice" class="banner" role="status">Loading…</p>
-<nav class="workspace-nav" aria-label="Main sections">
+<nav class="workspace-nav" id="workspaceNav" aria-label="Main sections">
   <div class="tabs" role="tablist" aria-label="Portal sections" id="tabs">
     <button class="tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
     <button class="tab" role="tab" id="tab-workbench" aria-controls="workbench" aria-selected="false" tabindex="-1">Projects</button>
@@ -177,7 +177,7 @@
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" id="siteFooter">
   <div>
     <strong>Tourism PMS</strong>
     <p>Project monitoring and intelligence</p>
@@ -1177,11 +1177,21 @@
 
   function showAuth() {
     $('#authScreen').hidden = false;
+    $('#topbar').hidden = true;
+    $('#workspaceNav').hidden = true;
+    $('#main').hidden = true;
+    $('#siteFooter').hidden = true;
     document.body.classList.add('auth-open');
+    $('#authEmail').value = '';
+    $('#authPassword').value = '';
     $('#authEmail').focus();
   }
   function hideAuth() {
     $('#authScreen').hidden = true;
+    $('#topbar').hidden = false;
+    $('#workspaceNav').hidden = false;
+    $('#main').hidden = false;
+    $('#siteFooter').hidden = false;
     document.body.classList.remove('auth-open');
   }
   function readSession() {
@@ -1194,7 +1204,7 @@
   }
   function signOut() {
     sessionStorage.removeItem(SESSION_KEY);
-    startSession('u1');
+    showAuth();
   }
 
   function openProjectForm(project) {
@@ -1475,11 +1485,11 @@
     var sessionUser = session && cfg.users.some(function (u) { return u.id === session.userId; });
     if (sessionUser) {
       setUser(session.userId);
+      $('#userSel').disabled = false;
+      hideAuth();
     } else {
-      startSession('u1');
+      showAuth();
     }
-    $('#userSel').disabled = false;
-    hideAuth();
   }).catch(function (e) {
     var n = $('#notice');
     n.className = 'banner warn';
