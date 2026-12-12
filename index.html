@@ -1200,6 +1200,7 @@
   function startSession(id) {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify({ userId: id, startedAt: new Date().toISOString() }));
     setUser(id);
+    $('#userSel').disabled = false;
     hideAuth();
   }
   function signOut() {
