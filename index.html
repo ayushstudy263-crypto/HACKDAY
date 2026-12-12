@@ -1194,7 +1194,7 @@
   }
   function signOut() {
     sessionStorage.removeItem(SESSION_KEY);
-    showAuth();
+    startSession('u1');
   }
 
   function openProjectForm(project) {
@@ -1475,10 +1475,11 @@
     var sessionUser = session && cfg.users.some(function (u) { return u.id === session.userId; });
     if (sessionUser) {
       setUser(session.userId);
-      hideAuth();
     } else {
-      showAuth();
+      startSession('u1');
     }
+    $('#userSel').disabled = false;
+    hideAuth();
   }).catch(function (e) {
     var n = $('#notice');
     n.className = 'banner warn';

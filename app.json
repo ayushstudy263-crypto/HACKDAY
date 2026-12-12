@@ -7,11 +7,11 @@
     "dataNotice": "DEMO DATA: Project names, budgets, progress, risks, milestone dates, documents and SOP references are simulated examples, not official PMS records."
   },
   "supabase": {
-    "url": "https://cebmejjsxvbwuxkdxmdo.supabase.co",
-    "anonKey": "sb_publishable_ykDHb0dVcgPyXGf7IFyIRw_r7KgRkZ7",
+    "url": "",
+    "anonKey": "",
     "view": "vw_portal_projects",
     "docsTable": "project_document_chunks",
-    "note": "Connected to Supabase using its browser-safe publishable key. Never replace this with a service_role key."
+    "note": "Public demo mode uses bundled project data and location-reference photos."
   },
   "thresholds": {
     "spi": 0.85,
