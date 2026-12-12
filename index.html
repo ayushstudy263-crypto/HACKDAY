@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A tourism infrastructure project monitoring prototype with sample portfolio insights, milestones, risk tracking, and official public-data references.">
+<title>Tourism PMS Intelligence Portal</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <h1>Tourism PMS</h1>
+    <span>Project monitoring and intelligence</span>
+  </div>
+  <div class="who">
+    <label for="userSel">Signed in as</label>
+    <select id="userSel" aria-describedby="scopeHint" disabled></select>
+    <button type="button" class="btn sm logout-btn" id="logoutBtn">Sign out</button>
+    <span id="scopeHint" class="sr-only">This account determines the project jurisdiction shown.</span>
+  </div>
+</header>
+<p id="notice" class="banner" role="status">Loading…</p>
+<nav class="workspace-nav" aria-label="Main sections">
+  <div class="tabs" role="tablist" aria-label="Portal sections" id="tabs">
+    <button class="tab" role="tab" id="tab-overview" aria-controls="overview" aria-selected="true" tabindex="0">Overview</button>
+    <button class="tab" role="tab" id="tab-workbench" aria-controls="workbench" aria-selected="false" tabindex="-1">Projects</button>
+    <button class="tab" role="tab" id="tab-intelligence" aria-controls="intelligence" aria-selected="false" tabindex="-1">Intelligence &amp; reports</button>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="app-page" id="overview" role="tabpanel" aria-labelledby="tab-overview">
+  <section class="welcome" aria-labelledby="welcomeTitle">
+    <div class="welcome-copy">
+      <p class="eyebrow">Tourism infrastructure · project monitoring</p>
+      <h2 id="welcomeTitle">Every destination starts with a project.</h2>
+      <p>Track delivery, spot milestones that need attention, and turn portfolio insight into follow-up.</p>
+      <div class="welcome-actions">
+        <button class="btn primary" id="heroProjects" type="button">Explore projects <span aria-hidden="true">→</span></button>
+        <button class="btn welcome-secondary" id="heroAsk" type="button">Ask about your portfolio</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Portfolio summary">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Your portfolio</p>
+        <h2>At a glance</h2>
+      </div>
+      <span class="snapshot-label" id="snapshotLabel"></span>
+    </div>
+    <dl class="kpis" id="kpis"></dl>
+    <div class="health" id="health"></div>
+    <section class="milestone-panel" aria-labelledby="milestoneTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Delivery calendar</p>
+          <h2 id="milestoneTitle">Milestones to watch</h2>
+        </div>
+        <span class="snapshot-label" id="milestoneSummary" aria-live="polite"></span>
+      </div>
+      <div id="milestoneList" class="milestone-list" aria-live="polite"></div>
+    </section>
+    <section class="investment" aria-labelledby="investmentTitle">
+      <div class="section-heading investment-heading">
+        <div>
+          <p class="eyebrow">Funding overview</p>
+          <h2 id="investmentTitle">Investment by state</h2>
+        </div>
+        <p class="meta">Utilised against sanctioned budget</p>
+      </div>
+      <div id="investmentChart" class="investment-chart" aria-live="polite"></div>
+    </section>
+    <section class="source-panel" aria-labelledby="sourcesTitle">
+      <div>
+        <p class="eyebrow">Public reference sources</p>
+        <h2 id="sourcesTitle">Official tourism and procurement portals</h2>
+        <p class="meta">Reference links only. These portals are not connected to the simulated project records below.</p>
+      </div>
+      <ul class="source-links">
+        <li><a href="https://tourism.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Tourism ↗</a><span>Policies, schemes and publications</span></li>
+        <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155163&amp;reg=48&amp;lang=2" target="_blank" rel="noopener noreferrer">PIB sanctioned project list ↗</a><span>Official project names, schemes, sanction years and amounts</span></li>
+        <li><a href="https://www.data.gov.in/" target="_blank" rel="noopener noreferrer">Open Government Data Platform ↗</a><span>Search published government datasets</span></li>
+        <li><a href="https://data.tourism.gov.in/" target="_blank" rel="noopener noreferrer">Tourism data portal ↗</a><span>Tourism data and indicators</span></li>
+        <li><a href="https://eprocure.gov.in/" target="_blank" rel="noopener noreferrer">Central Public Procurement Portal ↗</a><span>Tenders and procurement notices</span></li>
+      </ul>
+    </section>
+  </section>
+  </section>
+
+  <section class="panel app-page" id="workbench" role="tabpanel" aria-labelledby="tab-workbench" hidden>
+    <div class="page-heading">
+      <h2>Projects</h2>
+      <p>Explore official project references separately from the sample monitoring scenarios.</p>
+    </div>
+    <section class="official-directory" aria-labelledby="officialDirectoryTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Government sources</p>
+          <h2 id="officialDirectoryTitle">Official project references</h2>
+        </div>
+      </div>
+      <p class="meta">Political-leader photos are excluded. The official photo is credited to its project source. Google Maps may show community-contributed site photos; these are location references, not proof of funded project work.</p>
+      <div id="officialProjectGrid" class="official-project-grid" aria-live="polite"></div>
+    </section>
+    <section class="demo-scenarios" aria-labelledby="demoScenariosTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Prototype data</p>
+          <h2 id="demoScenariosTitle">Sample monitoring scenarios</h2>
+        </div>
+        <button type="button" class="btn primary" id="addProjectBtn" hidden>+ Add project</button>
+      </div>
+      <p class="meta">All progress, costs, risks, milestones, contractors and project names below are simulated examples. Photos are illustrative location references, not verified evidence of project work or progress.</p>
+      <div class="filters">
+        <label>Severity
+          <select id="fSev">
+            <option value="">All</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="HIGH">High</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LOW">Low</option>
+          </select>
+        </label>
+        <label>State <select id="fState"></select></label>
+        <label>Category <select id="fCat"></select></label>
+        <label>Search <input type="text" id="fText" placeholder="Name, district or code" autocomplete="off"></label>
+      </div>
+      <p id="projCaption" class="meta" aria-live="polite"></p>
+      <div id="projectGrid" class="project-grid" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section class="app-page" id="intelligence" role="tabpanel" aria-labelledby="tab-intelligence" hidden>
+  <div class="page-heading intelligence-heading">
+    <h2>Intelligence and reports</h2>
+    <p>Ask portfolio questions, inspect the answer logic, or prepare a report for your selected jurisdiction.</p>
+  </div>
+  <section class="panel" id="copilot">
+    <h2>Natural language query copilot</h2>
+    <p class="meta">Prototype mode: answers come from deterministic rules running in this page on the selected sample view. This is not a live LLM or an authenticated account.</p>
+    <div class="chips" id="chips"></div>
+    <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <form class="ask" id="askForm" autocomplete="off">
+      <label for="askInput" class="sr-only">Ask a question about your projects</label>
+      <input type="text" id="askInput" placeholder="Ask about budgets, SPI/CPI, risks, clearances or delay reasons">
+      <button class="btn primary" type="submit">Ask</button>
+    </form>
+  </section>
+
+  <section class="panel" id="reports">
+    <h2>One-click report builder</h2>
+    <div class="filters">
+      <label>Scope <select id="rScope"></select></label>
+      <label>Period
+        <select id="rPeriod">
+          <option value="weekly">Weekly</option>
+          <option value="monthly" selected>Monthly</option>
+        </select>
+      </label>
+      <button class="btn primary" id="rGen" type="button">Generate report</button>
+    </div>
+    <div class="report-out" id="rOut" hidden>
+      <div class="row-actions">
+        <button class="btn sm" id="rDown" type="button">Download Markdown</button>
+        <button class="btn sm" id="rCopy" type="button">Copy</button>
+        <button class="btn sm" id="rPrint" type="button">Print or save as PDF</button>
+      </div>
+      <pre id="rText" tabindex="0" aria-label="Generated report"></pre>
+    </div>
+  </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>
+    <strong>Tourism PMS</strong>
+    <p>Project monitoring and intelligence</p>
+  </div>
+  <div>
+    <p><a href="https://master-tourism.digifootprint.gov.in/static/uploads/2026/09/a1ff37713ad3922f69778dca13aa65ab.pdf" target="_blank" rel="noopener noreferrer">India Tourism Statistics 2026 ↗</a></p>
+    <small>Ministry of Tourism, Government of India. National statistics are separate from the simulated project records shown here.</small>
+  </div>
+</footer>
+
+<section class="auth-screen" id="authScreen" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <form class="auth-card" id="authForm">
+    <div class="auth-mark" aria-hidden="true">TP</div>
+    <p class="eyebrow">Tourism infrastructure</p>
+    <h2 id="authTitle">Sign in to Tourism PMS</h2>
+    <p class="meta">Use a demo account to open your authorised project workspace.</p>
+    <label>Email
+      <input id="authEmail" type="email" autocomplete="username" placeholder="admin@tourism.gov.in" required>
+    </label>
+    <label>Password
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Demo password" required>
+    </label>
+    <button class="btn primary auth-submit" type="submit">Sign in</button>
+    <p class="auth-error" id="authError" role="alert" hidden></p>
+    <div class="auth-demo">
+      <strong>Demo accounts</strong>
+      <span>admin@tourism.gov.in</span>
+      <span>up@tourism.gov.in</span>
+      <span>varanasi@tourism.gov.in</span>
+      <span>Password: tourism123</span>
+    </div>
+  </form>
+</section>
+
+<dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+  <form id="projectForm">
+    <header class="project-dialog-head">
+      <div>
+        <p class="eyebrow">Project record</p>
+        <h2 id="projectDialogTitle">Add project</h2>
+      </div>
+      <button type="button" class="icon-button" id="projectDialogClose" aria-label="Close project form">×</button>
+    </header>
+    <input type="hidden" id="projectId">
+    <div class="project-form-grid">
+      <label>Project code<input id="projectCode" required placeholder="PMS-101"></label>
+      <label>Project name<input id="projectName" required placeholder="Project name"></label>
+      <label>State<input id="projectState" required placeholder="State or Union Territory"></label>
+      <label>District<input id="projectDistrict" required placeholder="District"></label>
+      <label>Tourism circuit<input id="projectCircuit" required placeholder="Heritage Circuit"></label>
+      <label>Category<select id="projectCategory"><option>Heritage</option><option>Eco-Tourism</option><option>Wayside Amenity</option><option>Transport Hub</option><option>Visitor Facilities</option><option>Pilgrim Circuit</option><option>Wildlife</option><option>Infrastructure</option></select></label>
+      <label>Sanctioned budget (₹ Cr)<input id="projectBudget" type="number" min="0" step="0.01" required></label>
+      <label>Released (₹ Cr)<input id="projectReleased" type="number" min="0" step="0.01" required></label>
+      <label>Utilised (₹ Cr)<input id="projectUtilized" type="number" min="0" step="0.01" required></label>
+      <label>Planned progress (%)<input id="projectPlanned" type="number" min="0" max="100" step="1" required></label>
+      <label>Physical progress (%)<input id="projectProgress" type="number" min="0" max="100" step="1" required></label>
+      <label>Schedule slip (days)<input id="projectSlip" type="number" min="0" step="1" required></label>
+      <label>Contractor<input id="projectContractor" placeholder="Contractor or executing agency"></label>
+      <label>UC pending (days)<input id="projectUcDays" type="number" min="0" step="1" value="0"></label>
+      <label class="check-label"><input id="projectUcSubmitted" type="checkbox"> Utilisation certificate submitted</label>
+    </div>
+    <footer class="project-dialog-actions">
+      <button type="button" class="btn" id="projectCancel">Cancel</button>
+      <button type="submit" class="btn primary">Save project</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden></aside>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var cr = function (n) { return '\u20B9' + Number(n).toFixed(1) + ' Cr'; };
+  var f2 = function (n) { return n == null || !isFinite(n) ? 'n/a' : Number(n).toFixed(2); };
+  var pct = function (n) { return Number(n).toFixed(1) + '%'; };
+  var SEV = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
+  var SEV_LABEL = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', CRITICAL: 'Critical' };
+  var DOC_LABEL = { DPR: 'DPR', INSPECTION_NOTE: 'Inspection', CONTRACTOR_LETTER: 'Contractor letter', UTILIZATION_CERT: 'UC', SOP: 'SOP' };
+  var CLR_LABEL = { FOREST: 'Forest', ASI_HERITAGE: 'ASI heritage', REVENUE_LAND: 'Revenue land', POLLUTION: 'Pollution', MUNICIPAL: 'Municipal' };
+  var LOG_KEY = 'tpms.actionLogs.v1';
+  var CUSTOM_PROJECTS_KEY = 'tpms.customProjects.v1';
+  var SESSION_KEY = 'tpms.session.v1';
+
+  var cfg = null, ALL = [], DOCS = [], visible = [], user = null, OFFICIAL_PROJECTS = [], PROJECT_IMAGES = Object.create(null);
+  var lastFocus = null, lastReport = '', exportsStore = [], memLogs = {}, toastTimer = null;
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ---------- deterministic EVM and risk engine ---------- */
+  function enrich(p) {
+    var th = cfg.thresholds;
+    p.pv = p.budget * p.planned / 100;
+    p.ev = p.budget * p.progress / 100;
+    p.ac = p.utilized;
+    p.spi = p.pv > 0 ? p.ev / p.pv : null;
+    p.cpi = p.ac > 0 ? p.ev / p.ac : null;
+    var f = {};
+    f.sched = (p.spi !== null && p.spi < th.spi) || p.slip > th.slipDays;
+    f.cost = (p.cpi !== null && p.cpi < th.cpi) ||
+      (p.utilized > th.utilizationOfReleased * p.released && p.progress < th.progressFloor);
+    f.reviewDelay = p.clearances.some(function (c) { return c.status === 'UNDER_REVIEW' && c.days > th.clearanceReviewDays; });
+    f.objection = p.clearances.some(function (c) { return c.status === 'OBJECTION'; });
+    f.uc = !p.ucSubmitted && p.ucDays > th.ucDays;
+    f.gov = f.reviewDelay || f.objection || f.uc;
+    p.flags = f;
+    var count = (f.sched ? 1 : 0) + (f.cost ? 1 : 0) + (f.gov ? 1 : 0);
+    p.sev = SEV[count];
+    p.sevRank = count;
+    return p;
+  }
+
+  function reasons(p) {
+    var th = cfg.thresholds, r = [];
+    if (p.spi !== null && p.spi < th.spi) r.push('SPI ' + f2(p.spi) + ' is below ' + th.spi);
+    if (p.slip > th.slipDays) r.push('Critical path slippage of ' + p.slip + ' days exceeds ' + th.slipDays + ' days');
+    if (p.cpi !== null && p.cpi < th.cpi) r.push('CPI ' + f2(p.cpi) + ' is below ' + th.cpi);
+    if (p.utilized > th.utilizationOfReleased * p.released && p.progress < th.progressFloor) {
+      r.push('Utilised ' + cr(p.utilized) + ' of ' + cr(p.released) + ' released with physical progress at ' + p.progress + '%');
+    }
+    p.clearances.forEach(function (c) {
+      if (c.status === 'UNDER_REVIEW' && c.days > th.clearanceReviewDays) r.push((CLR_LABEL[c.type] || c.type) + ' clearance under review for ' + c.days + ' days');
+      if (c.status === 'OBJECTION') r.push((CLR_LABEL[c.type] || c.type) + ' clearance has an objection');
+    });
+    if (p.flags.uc) r.push('Utilisation certificate pending for ' + p.ucDays + ' days');
+    return r;
+  }
+
+  function flagTags(p) {
+    var t = [];
+    if (p.flags.sched) t.push('Schedule');
+    if (p.flags.cost) t.push('Cost');
+    if (p.flags.reviewDelay || p.flags.objection) t.push('Clearance');
+    if (p.flags.uc) t.push('UC pending');
+    return t;
+  }
+
+  function sevBadge(s) { return '<span class="badge b-' + s + '">' + SEV_LABEL[s] + '</span>'; }
+
+  /* ---------- scope (RBAC) ---------- */
+  function inScope(p, u) {
+    var s = u.scope || {};
+    if (s.all) return true;
+    return (s.states || []).indexOf(p.state) > -1 ||
+      (s.districts || []).indexOf(p.district) > -1 ||
+      (s.projectIds || []).indexOf(p.id) > -1;
+  }
+
+  /* ---------- data loading ---------- */
+  function rowToProject(r) {
+    return {
+      id: r.project_id, code: r.project_code, name: r.name, circuit: r.tourism_circuit || '',
+      district: r.district, state: r.state, category: r.category,
+      budget: +r.sanctioned_budget || 0, released: +r.released || 0, utilized: +r.utilized || 0,
+      planned: +r.planned_pct || 0, progress: +r.progress_pct || 0, slip: +r.slip_days || 0,
+      ucSubmitted: !!r.uc_submitted, ucDays: +r.uc_pending_days || 0, contractor: r.contractor_name || '',
+      clearances: Array.isArray(r.clearances) ? r.clearances : [],
+      milestones: Array.isArray(r.milestones) ? r.milestones : []
+    };
+  }
+
+  function sbGet(sb, table) {
+    return fetch(sb.url.replace(/\/$/, '') + '/rest/v1/' + table + '?select=*', {
+      headers: { apikey: sb.anonKey, Authorization: 'Bearer ' + sb.anonKey }
+    }).then(function (r) {
+      if (!r.ok) throw new Error(table + ' returned HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
+  function readCustomProjects() {
+    try { return JSON.parse(localStorage.getItem(CUSTOM_PROJECTS_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function writeCustomProjects(projects) {
+    localStorage.setItem(CUSTOM_PROJECTS_KEY, JSON.stringify(projects));
+  }
+  function mergeCustomProjects(base) {
+    var customs = readCustomProjects();
+    if (!customs.length) return base;
+    var byId = Object.create(null);
+    base.concat(customs).forEach(function (p) { byId[p.id] = p; });
+    return Object.keys(byId).map(function (id) { return byId[id]; });
+  }
+
+  function loadData() {
+    return Promise.all(['app.json', 'official-projects.json', 'project-images.json'].map(function (file) {
+      return fetch(file, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error(file + ' returned HTTP ' + r.status);
+        return r.json();
+      });
+    })).then(function (files) {
+        cfg = files[0];
+        OFFICIAL_PROJECTS = files[1].projects;
+        if (!Array.isArray(files[2])) throw new Error('Project photo references must be a JSON array.');
+        files[2].forEach(function (photo) {
+          if (!photo.projectId || !photo.locationTitle || !photo.image || !photo.alt || !photo.author ||
+              !photo.license || !photo.commonsUrl || !photo.licenseUrl || !photo.articleUrl ||
+              PROJECT_IMAGES[photo.projectId]) {
+            throw new Error('A project photo reference is incomplete or duplicated.');
+          }
+          PROJECT_IMAGES[photo.projectId] = photo;
+        });
+        if (!Array.isArray(cfg.projects) || cfg.projects.some(function (p) { return !PROJECT_IMAGES[p.id]; })) {
+          throw new Error('A demo project is missing its location photo reference.');
+        }
+        if (!Array.isArray(OFFICIAL_PROJECTS) || OFFICIAL_PROJECTS.some(function (p) {
+          return !p.id || !p.name || !p.state || !p.sourceUrl;
+        })) throw new Error('Official project references are missing required source details.');
+        var sb = cfg.supabase || {};
+        if (sb.url && sb.anonKey) {
+          return Promise.all([sbGet(sb, sb.view), sbGet(sb, sb.docsTable).catch(function () { return null; })])
+            .then(function (res) {
+              ALL = mergeCustomProjects(res[0].map(rowToProject));
+              if (res[1]) {
+                DOCS = res[1].map(function (d) {
+                  return { id: d.doc_id, projectId: d.project_id, type: d.doc_type, title: d.title, page: d.page_number, text: d.content };
+                });
+              } else { DOCS = cfg.docs || []; }
+              $('#notice').textContent = 'Connected to Supabase. Row-level security decides which projects are returned.';
+              $('#notice').className = 'banner';
+            })
+            .catch(function (e) {
+              ALL = mergeCustomProjects(cfg.projects); DOCS = cfg.docs || [];
+              $('#notice').textContent = 'Supabase could not be reached (' + e.message + '). Showing demo data instead.';
+              $('#notice').className = 'banner warn';
+            });
+        }
+        ALL = mergeCustomProjects(cfg.projects); DOCS = cfg.docs || [];
+        $('#notice').textContent = cfg.meta.dataNotice;
+        $('#notice').className = 'banner warn';
+      });
+  }
+
+  /* ---------- KPI strip and health bar ---------- */
+  function renderKpis() {
+    var sum = function (k) { return visible.reduce(function (a, p) { return a + p[k]; }, 0); };
+    var counts = { LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 0 };
+    visible.forEach(function (p) { counts[p.sev]++; });
+    var delayed = visible.filter(function (p) { return p.flags.sched; }).length;
+    var pending = 0;
+    visible.forEach(function (p) { p.clearances.forEach(function (c) { if (c.status !== 'APPROVED') pending++; }); });
+    var milestones = collectMilestones(visible).filter(function (m) { return !isComplete(m) && m.dueDate < cfg.meta.asOf; });
+    var rel = sum('released'), ut = sum('utilized');
+    var projectLabel = visible.length === 1 ? 'project' : 'projects';
+    var items = [
+      ['Sanctioned budget', cr(sum('budget')), visible.length + ' ' + projectLabel],
+      ['Utilisation', rel > 0 ? pct(ut / rel * 100) : 'n/a', cr(ut) + ' of ' + cr(rel) + ' released'],
+      ['On track', String(counts.LOW), 'Low risk'],
+      ['Delayed', String(delayed), 'Schedule risk flagged'],
+      ['Critical', String(counts.CRITICAL), 'Needs escalation'],
+      ['Pending clearances', String(pending), 'Not yet approved'],
+      ['Overdue milestones', String(milestones.length), 'Across this demo view']
+    ];
+    $('#kpis').innerHTML = items.map(function (i) {
+      return '<div class="kpi"><dt>' + esc(i[0]) + '</dt><dd>' + esc(i[1]) + '<small>' + esc(i[2]) + '</small></dd></div>';
+    }).join('');
+    $('#snapshotLabel').textContent = visible.length + ' ' + projectLabel + ' · Snapshot ' + cfg.meta.asOf;
+
+    var total = visible.length;
+    if (!total) {
+      $('#health').innerHTML = '<p class="empty">No projects are available in this portfolio scope.</p>';
+      renderMilestones();
+      renderInvestmentChart();
+      return;
+    }
+    var colors = { LOW: 'var(--low)', MEDIUM: '#d99a1a', HIGH: '#d8631f', CRITICAL: 'var(--crit)' };
+    var aria = SEV.map(function (s) { return counts[s] + ' ' + SEV_LABEL[s].toLowerCase(); }).join(', ');
+    $('#health').innerHTML =
+      '<div class="health-bar" role="img" aria-label="Portfolio risk mix: ' + esc(aria) + '">' +
+      SEV.map(function (s) {
+        return counts[s] ? '<span class="seg-' + s + '" style="width:' + (counts[s] / total * 100) + '%"></span>' : '';
+      }).join('') + '</div>' +
+      '<div class="health-legend">' + SEV.map(function (s) {
+        return '<span><i style="background:' + colors[s] + '"></i>' + SEV_LABEL[s] + ' ' + counts[s] + '</span>';
+      }).join('') + '</div>';
+      renderMilestones();
+      renderInvestmentChart();
+  }
+
+  function collectMilestones(projects) {
+      var result = [];
+      projects.forEach(function (p) {
+        (p.milestones || []).forEach(function (m) {
+          result.push({
+            projectId: p.id,
+            project: p.name,
+            state: p.state,
+            milestone: m.name,
+            dueDate: m.dueDate,
+            status: m.status || 'PENDING'
+          });
+        });
+      });
+      return result;
+  }
+
+  function isComplete(m) {
+      return m.status === 'COMPLETE' || m.status === 'COMPLETED';
+  }
+
+  function displayDate(value) {
+      var parts = value.split('-');
+      return new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2])).toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+      });
+  }
+
+  function renderMilestones() {
+      var milestones = collectMilestones(visible).filter(function (m) { return !isComplete(m); });
+      milestones.sort(function (a, b) {
+        var aOverdue = a.dueDate < cfg.meta.asOf, bOverdue = b.dueDate < cfg.meta.asOf;
+        return Number(bOverdue) - Number(aOverdue) || a.dueDate.localeCompare(b.dueDate);
+      });
+      var overdue = milestones.filter(function (m) { return m.dueDate < cfg.meta.asOf; }).length;
+      $('#milestoneSummary').textContent = overdue + ' overdue · ' + (milestones.length - overdue) + ' upcoming';
+      if (!milestones.length) {
+        $('#milestoneList').innerHTML = '<p class="empty">No milestone records are available in this demo view.</p>';
+        return;
+      }
+      $('#milestoneList').innerHTML = milestones.slice(0, 6).map(function (m) {
+        var late = m.dueDate < cfg.meta.asOf;
+        return '<article class="milestone-item' + (late ? ' is-overdue' : '') + '">' +
+          '<div class="milestone-date"><strong>' + esc(displayDate(m.dueDate)) + '</strong><span>' + (late ? 'Past due' : 'Due date') + '</span></div>' +
+          '<div class="milestone-detail"><strong>' + esc(m.milestone) + '</strong><span>' + esc(m.project) + ' · ' + esc(m.state) + '</span></div>' +
+          '<button class="milestone-open" type="button" data-project-id="' + esc(m.projectId) + '" aria-label="Open ' + esc(m.project) + ' project details">View project <span aria-hidden="true">→</span></button>' +
+          '</article>';
+      }).join('');
+  }
+
+  function renderInvestmentChart() {
+    var groups = Object.create(null);
+    visible.forEach(function (p) {
+      var state = groups[p.state] || (groups[p.state] = { budget: 0, utilized: 0, projects: 0 });
+      state.budget += p.budget;
+      state.utilized += p.utilized;
+      state.projects++;
+    });
+    var states = Object.keys(groups).map(function (name) {
+      return { name: name, budget: groups[name].budget, utilized: groups[name].utilized, projects: groups[name].projects };
+    }).sort(function (a, b) { return b.budget - a.budget; });
+
+    if (!states.length) {
+      $('#investmentChart').innerHTML = '<p class="empty">Investment details will appear when projects are in scope.</p>';
+      return;
+    }
+    $('#investmentChart').innerHTML = states.map(function (state) {
+      var ratio = state.budget > 0 ? state.utilized / state.budget * 100 : 0;
+      var barValue = Math.max(0, Math.min(100, ratio));
+      var aria = state.name + ': ' + cr(state.utilized) + ' utilised of ' + cr(state.budget) + ' sanctioned';
+      return '<div class="investment-row">' +
+        '<div class="investment-state"><strong>' + esc(state.name) + '</strong><small>' + state.projects + (state.projects === 1 ? ' project' : ' projects') + '</small></div>' +
+        '<div class="investment-track"><div class="investment-track-label"><span>' + esc(cr(state.utilized)) + ' utilised</span><strong>' + pct(ratio) + '</strong></div>' +
+        '<progress max="100" value="' + barValue + '" aria-label="' + esc(aria) + '">' + barValue + '%</progress></div>' +
+        '<div class="investment-total"><strong>' + esc(cr(state.budget)) + '</strong><small>sanctioned</small></div>' +
+        '</div>';
+    }).join('');
+  }
+
+  /* ---------- workbench ---------- */
+  function fillSelect(sel, values, allLabel) {
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">' + esc(allLabel) + '</option>' +
+      values.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('');
+    if (values.indexOf(cur) > -1) sel.value = cur;
+  }
+  function uniq(arr) { return arr.filter(function (v, i) { return arr.indexOf(v) === i; }).sort(); }
+
+  function renderFilters() {
+    fillSelect($('#fState'), uniq(visible.map(function (p) { return p.state; })), 'All');
+    fillSelect($('#fCat'), uniq(visible.map(function (p) { return p.category; })), 'All');
+  }
+
+  function renderOfficialProjects() {
+    $('#officialProjectGrid').innerHTML = OFFICIAL_PROJECTS.map(function (p) {
+      var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(p.mapPhotoSearch || p.name + ', ' + p.state + ', India');
+      var photo = p.image
+        ? '<figure class="official-project-photo"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" loading="lazy" decoding="async"><figcaption>' +
+          esc(p.photoCaption) + ' <span>Photo: ' + (p.photoSourceUrl ? '<a href="' + esc(p.photoSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(p.photoCredit) + '</a>' : esc(p.photoCredit)) + '.</span></figcaption></figure>'
+        : '<div class="official-photo-missing" role="note">No project-work photo verified in the official source. View site photos on Google Maps below.</div>';
+      var details = [];
+      if (p.sanctionYear) details.push('<div><dt>Sanction year</dt><dd>' + esc(p.sanctionYear) + '</dd></div>');
+      if (typeof p.sanctionedAmount === 'number') details.push('<div><dt>Sanctioned</dt><dd>₹' + p.sanctionedAmount.toFixed(2) + ' Cr</dd></div>');
+      if (p.status) details.push('<div><dt>Project milestone</dt><dd>' + esc(p.status) + '</dd></div>');
+      return '<article class="official-project-card">' + photo +
+        '<div class="official-project-body"><p class="official-project-scheme">' + esc(p.scheme) + '</p>' +
+        '<h3>' + esc(p.name) + '</h3><p class="project-location">' + esc(p.state) + '</p>' +
+        (details.length ? '<dl class="official-project-details">' + details.join('') + '</dl>' : '') +
+        '<div class="official-project-links"><a href="' + esc(p.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Official source ↗</a>' +
+        '<a href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer">Site photos on Google Maps ↗</a></div></div></article>';
+    }).join('');
+  }
+
+  function projectPhotoMarkup(p, inDrawer) {
+    var photo = PROJECT_IMAGES[p.id];
+    if (!photo) return '<div class="project-photo-missing" role="note">No location reference photo is mapped to this project.</div>';
+    return '<figure class="project-photo' + (inDrawer ? ' project-photo-detail' : '') + '">' +
+      '<img src="' + esc(photo.image) + '" alt="' + esc(photo.alt) + '" loading="lazy" decoding="async">' +
+      '<figcaption><span>Location reference for ' + esc(photo.locationTitle) + '; illustrative only, not evidence of project work or progress.</span>' +
+      '<small>Photo: <a href="' + esc(photo.commonsUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(photo.author) + '</a> · ' +
+      '<a href="' + esc(photo.licenseUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(photo.license) + '</a> · ' +
+      '<a href="' + esc(photo.articleUrl) + '" target="_blank" rel="noopener noreferrer">Location details</a></small></figcaption></figure>';
+  }
+
+  function renderTable() {
+    var sev = $('#fSev').value, st = $('#fState').value, cat = $('#fCat').value;
+    var q = $('#fText').value.trim().toLowerCase();
+    var rows = visible.filter(function (p) {
+      return (!sev || p.sev === sev) && (!st || p.state === st) && (!cat || p.category === cat) &&
+        (!q || (p.name + ' ' + p.district + ' ' + p.state + ' ' + p.circuit + ' ' + p.code).toLowerCase().indexOf(q) > -1);
+    }).sort(function (a, b) {
+      return b.sevRank - a.sevRank || (a.spi == null ? 9 : a.spi) - (b.spi == null ? 9 : b.spi);
+    });
+    $('#projCaption').textContent = 'Showing ' + rows.length + ' of ' + visible.length + ' projects, ordered by risk.';
+    if (!rows.length) {
+      $('#projectGrid').innerHTML = '<p class="empty">No projects match these filters. Adjust the search or filters to see more projects.</p>';
+      return;
+    }
+    $('#projectGrid').innerHTML = rows.map(function (p) {
+      var tags = flagTags(p).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') || '<span class="meta">None</span>';
+      return '<article class="project-card">' +
+        projectPhotoMarkup(p, false) +
+        '<div class="project-card-body">' +
+        '<div class="project-card-status">' + sevBadge(p.sev) + '<span>' + esc(p.category) + '</span></div>' +
+        '<h3><button type="button" class="project-title" data-open="' + esc(p.id) + '">' + esc(p.name) + '</button></h3>' +
+        '<p class="project-location">' + esc(p.code) + ' · ' + esc(p.district) + ', ' + esc(p.state) + '</p>' +
+        '<dl class="project-metrics"><div><dt>Progress</dt><dd>' + p.progress + '%</dd></div>' +
+        '<div><dt>Schedule index</dt><dd>' + f2(p.spi) + '</dd></div>' +
+        '<div><dt>Cost index</dt><dd>' + f2(p.cpi) + '</dd></div></dl>' +
+        '<div class="project-card-flags">' + tags + '</div>' +
+        '<button type="button" class="btn project-open" data-open="' + esc(p.id) + '">View project details</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  /* ---------- action logs ---------- */
+  function readLogs() {
+    try { return JSON.parse(localStorage.getItem(LOG_KEY) || '{}'); } catch (e) { return memLogs; }
+  }
+  function writeLogs(o) {
+    memLogs = o;
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable, memory copy kept */ }
+  }
+
+  /* ---------- recommendations ---------- */
+  function triggerReason(t, p) {
+    var th = cfg.thresholds;
+    if (t === 'cost') {
+      if (p.cpi !== null && p.cpi < th.cpi) return 'CPI ' + f2(p.cpi) + ' is below ' + th.cpi;
+      return 'Utilised ' + cr(p.utilized) + ' of ' + cr(p.released) + ' released at ' + p.progress + '% progress';
+    }
+    if (t === 'schedule') {
+      if (p.spi !== null && p.spi < th.spi) return 'SPI ' + f2(p.spi) + ' is below ' + th.spi;
+      return 'Critical path slippage of ' + p.slip + ' days';
+    }
+    if (t === 'clearance_review') {
+      var c = p.clearances.filter(function (x) { return x.status === 'UNDER_REVIEW' && x.days > th.clearanceReviewDays; })[0];
+      return (CLR_LABEL[c.type] || c.type) + ' clearance under review for ' + c.days + ' days';
+    }
+    if (t === 'clearance_objection') {
+      var o = p.clearances.filter(function (x) { return x.status === 'OBJECTION'; })[0];
+      return (CLR_LABEL[o.type] || o.type) + ' clearance has an objection';
+    }
+    return 'Utilisation certificate pending for ' + p.ucDays + ' days';
+  }
+
+  function recommend(p) {
+    var f = p.flags, triggers = [];
+    if (f.cost) triggers.push('cost');
+    if (f.sched) triggers.push('schedule');
+    if (f.objection) triggers.push('clearance_objection');
+    if (f.reviewDelay) triggers.push('clearance_review');
+    if (f.uc) triggers.push('uc');
+    var pbs = cfg.playbooks || [], out = [], used = {};
+    triggers.forEach(function (t) {
+      var pb = pbs.filter(function (x) { return x.trigger === t; })[0];
+      if (pb) { out.push({ pb: pb, reason: triggerReason(t, p) }); used[pb.id] = true; }
+    });
+    triggers.forEach(function (t) {
+      pbs.filter(function (x) { return x.trigger === t && !used[x.id]; }).forEach(function (pb) {
+        out.push({ pb: pb, reason: triggerReason(t, p) }); used[pb.id] = true;
+      });
+    });
+    return out.slice(0, 4);
+  }
+
+  /* ---------- drawer ---------- */
+  function docsFor(p) { return DOCS.filter(function (d) { return d.projectId === p.id; }); }
+  function citation(d) { return '[' + (DOC_LABEL[d.type] || d.type) + ': ' + d.title + ', p. ' + d.page + ']'; }
+
+  function barsSvg(p) {
+    var max = Math.max(p.budget, p.pv, p.ev, p.ac) || 1, W = 480, lab = 70, bw = W - lab - 90;
+    var rows = [['Planned', p.pv, 'var(--ink-2)'], ['Earned', p.ev, 'var(--accent)'], ['Actual cost', p.ac, 'var(--high)']];
+    var body = rows.map(function (r, i) {
+      var y = 10 + i * 34, w = Math.max(2, r[1] / max * bw);
+      return '<text class="bar-label" x="0" y="' + (y + 16) + '">' + r[0] + '</text>' +
+        '<rect x="' + lab + '" y="' + y + '" width="' + w + '" height="22" rx="5" style="fill:' + r[2] + '"></rect>' +
+        '<text class="bar-label" x="' + (lab + w + 6) + '" y="' + (y + 16) + '">' + cr(r[1]) + '</text>';
+    }).join('');
+    return '<svg viewBox="0 0 ' + W + ' 116" role="img" aria-label="Planned value ' + cr(p.pv) + ', earned value ' + cr(p.ev) + ', actual cost ' + cr(p.ac) + '">' + body + '</svg>';
+  }
+
+  function recHtml(p) {
+    var logs = (readLogs()[p.id] || []);
+    var recs = recommend(p);
+    if (!recs.length) return '<p class="meta">No corrective action is triggered. All deterministic checks pass.</p>';
+    return recs.map(function (r, i) {
+      var last = logs.filter(function (l) { return l.pbId === r.pb.id; }).slice(-1)[0];
+      return '<div class="rec"><h4>' + (i + 1) + '. ' + esc(r.pb.title) + '</h4>' +
+        '<dl><dt>Trigger</dt><dd>' + esc(r.reason) + '</dd>' +
+        '<dt>Owner</dt><dd>' + esc(r.pb.owner) + '</dd>' +
+        '<dt>Impact</dt><dd>' + esc(r.pb.impact) + '</dd>' +
+        '<dt>SLA</dt><dd>' + r.pb.sla + ' days</dd>' +
+        '<dt>SOP</dt><dd>' + esc(r.pb.sop) + '</dd></dl>' +
+        '<label class="sr-only" for="note-' + esc(r.pb.id) + '">Note for ' + esc(r.pb.title) + '</label>' +
+        '<textarea id="note-' + esc(r.pb.id) + '" placeholder="Note (optional for Accept, recommended for Modify or Dismiss)"></textarea>' +
+        '<div class="acts">' +
+        ['ACCEPTED', 'MODIFIED', 'DISMISSED'].map(function (d) {
+          return '<button type="button" class="btn sm" data-log="' + esc(r.pb.id) + '" data-decision="' + d + '">' + d.charAt(0) + d.slice(1).toLowerCase() + '</button>';
+        }).join('') + '</div>' +
+        (last ? '<p class="logged">Last logged: <strong>' + esc(last.decision) + '</strong> on ' + esc(last.at) + (last.note ? ' · ' + esc(last.note) : '') + '</p>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function openDrawer(id) {
+    var p = visible.filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    lastFocus = document.activeElement;
+    var dr = $('#drawer');
+    dr.dataset.id = id;
+    var docs = docsFor(p);
+    var rs = reasons(p);
+    dr.innerHTML =
+      '<header><div><h2 id="dTitle">' + esc(p.name) + '</h2>' +
+      '<p class="meta">' + esc(p.code) + ' · ' + esc(p.circuit) + ' · ' + esc(p.district) + ', ' + esc(p.state) + ' · ' + esc(p.category) + '<br>Contractor: ' + esc(p.contractor || 'n/a') + '</p></div>' +
+      '<button type="button" class="btn sm" id="dClose" aria-label="Close project details">Close</button></header>' +
+      '<p class="meta">This record is simulated. The image is a location reference, not a verified project-work or progress photo.</p>' +
+      projectPhotoMarkup(p, true) +
+      '<p>' + sevBadge(p.sev) + ' ' + (flagTags(p).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('')) + '</p>' +
+      '<h3>Earned value</h3>' +
+      '<dl class="evm">' +
+      '<div><dt>SPI</dt><dd>' + f2(p.spi) + '</dd></div><div><dt>CPI</dt><dd>' + f2(p.cpi) + '</dd></div>' +
+      '<div><dt>Progress</dt><dd>' + p.progress + '%</dd></div><div><dt>Planned</dt><dd>' + p.planned + '%</dd></div>' +
+      '<div><dt>Critical slip</dt><dd>' + p.slip + ' d</dd></div><div><dt>Budget</dt><dd>' + cr(p.budget) + '</dd></div></dl>' +
+      '<div class="bars">' + barsSvg(p) + '</div>' +
+      '<h3>Milestones</h3>' +
+      ((p.milestones || []).length ? '<ul>' + p.milestones.map(function (m) {
+        var late = !isComplete(m) && m.dueDate < cfg.meta.asOf;
+        return '<li>' + esc(m.name) + ': ' + esc(m.status.replace('_', ' ').toLowerCase()) + ' · due ' + esc(displayDate(m.dueDate)) + (late ? ' (past due)' : '') + '</li>';
+      }).join('') + '</ul>' : '<p class="meta">No milestone records are available for this project.</p>') +
+      '<h3>Why it is flagged</h3>' +
+      (rs.length ? '<ul>' + rs.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '<p class="meta">No threshold is breached.</p>') +
+      '<h3>Supporting documents</h3>' +
+      (docs.length ? docs.map(function (d) { return '<p>' + esc(d.text) + ' <span class="cite">' + esc(citation(d)) + '</span></p>'; }).join('') : '<p class="meta">No supporting document was found.</p>') +
+      '<h3>Clearances</h3>' +
+      (p.clearances.length ? '<ul>' + p.clearances.map(function (c) {
+        return '<li>' + esc(CLR_LABEL[c.type] || c.type) + ': ' + esc(c.status.replace('_', ' ').toLowerCase()) + (c.days ? ' (' + c.days + ' days)' : '') + '</li>';
+      }).join('') + '</ul>' : '<p class="meta">None recorded.</p>') +
+      '<h3>Recommended corrective actions</h3><div id="recBox">' + recHtml(p) + '</div>' +
+      (user.role === 'STATE_ADMIN' && /^CUST-/.test(p.id)
+        ? '<div class="project-admin-actions"><button type="button" class="btn" data-edit-project="' + esc(p.id) + '">Edit project</button><button type="button" class="btn danger" data-delete-project="' + esc(p.id) + '">Delete project</button></div>'
+        : '');
+    $('#scrim').hidden = false; dr.hidden = false;
+    $('#topbar').inert = true; $('#main').inert = true; $('#notice').inert = true;
+    $('#dClose').focus();
+  }
+
+  function closeDrawer() {
+    $('#drawer').hidden = true; $('#scrim').hidden = true;
+    $('#topbar').inert = false; $('#main').inert = false; $('#notice').inert = false;
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+  }
+
+  function onDrawerClick(e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'dClose') { closeDrawer(); return; }
+    if (t.dataset.editProject) {
+      var editProject = ALL.filter(function (p) { return p.id === t.dataset.editProject; })[0];
+      if (editProject) openProjectForm(editProject);
+      return;
+    }
+    if (t.dataset.deleteProject) { deleteCustomProject(t.dataset.deleteProject); return; }
+    if (t.dataset.log) {
+      var id = $('#drawer').dataset.id;
+      var p = visible.filter(function (x) { return x.id === id; })[0];
+      var rec = recommend(p).filter(function (r) { return r.pb.id === t.dataset.log; })[0];
+      if (!rec) return;
+      var note = ($('#note-' + t.dataset.log).value || '').trim();
+      var logs = readLogs();
+      logs[id] = logs[id] || [];
+      logs[id].push({ pbId: rec.pb.id, title: rec.pb.title, decision: t.dataset.decision, note: note, at: new Date().toISOString().slice(0, 10), by: user.label });
+      writeLogs(logs);
+      $('#recBox').innerHTML = recHtml(p);
+      toast('Logged: ' + t.dataset.decision.toLowerCase());
+      var again = $('#recBox').querySelector('[data-log="' + rec.pb.id + '"]');
+      if (again) again.focus();
+    }
+  }
+
+  function trapFocus(e) {
+    if ($('#drawer').hidden) return;
+    if (e.key === 'Escape') { closeDrawer(); return; }
+    if (e.key !== 'Tab') return;
+    var f = $('#drawer').querySelectorAll('button, textarea, a[href], input, select');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* ---------- copilot (deterministic prototype) ---------- */
+  var SUGGESTIONS = [
+    'Which projects are at risk?',
+    'Show the lowest SPI projects',
+    'What is the total budget and utilisation by state?',
+    'Which clearances are pending?',
+    'Which milestones are overdue?',
+    'Why is Ayodhya delayed?',
+    'Generate a monthly report'
+  ];
+  var STOP = ['what', 'which', 'why', 'how', 'when', 'where', 'does', 'have', 'with', 'this', 'that', 'there', 'about', 'their', 'from', 'into', 'show', 'tell', 'give', 'project', 'projects', 'reason', 'reasons', 'delayed', 'delay', 'explain', 'because'];
+
+  function table(cols, rows) { return { cols: cols, rows: rows }; }
+
+  function mentioned(list, t) {
+    return list.filter(function (p) {
+      return t.indexOf(p.district.toLowerCase()) > -1 || t.indexOf(p.name.toLowerCase()) > -1 ||
+        t.indexOf(p.state.toLowerCase()) > -1 || t.indexOf(p.code.toLowerCase()) > -1;
+    });
+  }
+
+  function sqlFor(body) {
+    return body + '\n-- RBAC predicate injected by the service, not by the user:\n-- AND project_id IN (:authorized_project_ids)';
+  }
+
+  function answer(q) {
+    var t = q.toLowerCase();
+    var vis = visible;
+    var out = mentioned(ALL.filter(function (p) { return vis.indexOf(p) === -1; }), t);
+    var inn = mentioned(vis, t);
+    if (out.length && !inn.length) {
+      return { intent: 'RBAC_REFUSAL', text: ['That is outside your jurisdiction, so I cannot retrieve it. Ask about projects you are authorised to view, or request access from your State Admin.'], sql: null, sources: [] };
+    }
+
+    if (/\b(report|brief|summary of the period)\b/.test(t)) {
+      return { intent: 'REPORT_GEN', text: ['I generated a monthly review brief for your whole jurisdiction. Open the Reports tab to download it.'], action: 'report', sql: null, sources: [] };
+    }
+
+    if (/(milestone|deadline|due date|deliverable)/.test(t)) {
+      var milestoneRows = collectMilestones(inn.length ? inn : vis).filter(function (m) { return !isComplete(m); });
+      if (/overdue|past due|late/.test(t)) milestoneRows = milestoneRows.filter(function (m) { return m.dueDate < cfg.meta.asOf; });
+      else if (/upcoming|next|due soon/.test(t)) milestoneRows = milestoneRows.filter(function (m) { return m.dueDate >= cfg.meta.asOf; });
+      milestoneRows.sort(function (a, b) { return a.dueDate.localeCompare(b.dueDate); });
+      return {
+        intent: 'MILESTONE_TRACKER',
+        text: [milestoneRows.length ? 'Found ' + milestoneRows.length + ' matching milestone(s) in the selected demo view.' : 'No matching milestones were found in the selected demo view.'],
+        table: milestoneRows.length ? table(['Project', 'State', 'Milestone', 'Due date', 'Status'], milestoneRows.map(function (m) {
+          return [m.project, m.state, m.milestone, displayDate(m.dueDate), m.status.replace('_', ' ').toLowerCase()];
+        })) : null,
+        sql: null,
+        sources: []
+      };
+    }
+
+    if (/(why|reason|explain|objection|contractor|dpr|inspection|cause|scope)/.test(t)) {
+      var pool = inn.length ? inn : vis;
+      var ids = pool.map(function (p) { return p.id; });
+      var toks = t.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 3 && STOP.indexOf(w) === -1; });
+      var scored = DOCS.filter(function (d) { return ids.indexOf(d.projectId) > -1; }).map(function (d) {
+        var hay = (d.title + ' ' + d.text).toLowerCase();
+        var s = toks.filter(function (w) { return hay.indexOf(w) > -1; }).length;
+        return { d: d, s: s };
+      }).filter(function (x) { return inn.length || x.s >= 2; })
+        .sort(function (a, b) { return b.s - a.s; });
+      if (inn.length) scored = scored.filter(function (x) { return x.d.type !== 'DPR' || /scope|dpr/.test(t) || x.s >= 2; });
+      scored = scored.slice(0, 3);
+      if (!scored.length) {
+        return { intent: 'DOC_RAG', text: ['No supporting document was found for that question in your authorised projects.'], sql: null, sources: [] };
+      }
+      return {
+        intent: 'DOC_RAG',
+        text: scored.map(function (x) { return x.d.text + ' ' + citation(x.d); }),
+        sql: null,
+        sources: scored.map(function (x) { return x.d; }),
+        retrieval: 'Documents were filtered to ' + ids.length + ' authorised project(s) before keyword ranking.'
+      };
+    }
+
+    if (/(risk|delayed|delay|overrun|over budget|over-budget|critical|flagged|behind|slipp)/.test(t)) {
+      var list = vis.filter(function (p) { return p.sevRank > 0; });
+      var label = 'at-risk';
+      if (/(overrun|over budget|over-budget|cost)/.test(t)) { list = vis.filter(function (p) { return p.flags.cost; }); label = 'cost-risk'; }
+      else if (/(delayed|delay|behind|schedule|slipp)/.test(t)) { list = vis.filter(function (p) { return p.flags.sched; }); label = 'schedule-risk'; }
+      else if (/critical/.test(t)) { list = vis.filter(function (p) { return p.sev === 'CRITICAL'; }); label = 'critical'; }
+      list = list.slice().sort(function (a, b) { return b.sevRank - a.sevRank || (a.spi == null ? 9 : a.spi) - (b.spi == null ? 9 : b.spi); });
+      var rows = list.map(function (p) { return [p.name, p.district, SEV_LABEL[p.sev], f2(p.spi), f2(p.cpi), flagTags(p).join(', ')]; });
+      return {
+        intent: 'RISK_AUDIT',
+        text: rows.length ? ['The risk engine returned ' + rows.length + ' ' + label + ' project(s). Highest severity first: ' + list[0].name + ' (' + SEV_LABEL[list[0].sev] + ', SPI ' + f2(list[0].spi) + ', CPI ' + f2(list[0].cpi) + ').'] : ['No ' + label + ' projects were returned for your jurisdiction.'],
+        table: rows.length ? table(['Project', 'District', 'Severity', 'SPI', 'CPI', 'Flags'], rows) : null,
+        sql: sqlFor('SELECT name, district, risk_severity, spi, cpi\nFROM vw_project_risk_summary\nWHERE risk_severity <> \'LOW\'\nORDER BY severity_rank DESC, spi ASC'),
+        sources: []
+      };
+    }
+
+    if (/\b(spi|cpi)\b/.test(t)) {
+      var key = /\bcpi\b/.test(t) && !/\bspi\b/.test(t) ? 'cpi' : 'spi';
+      var sorted = vis.filter(function (p) { return p[key] !== null; }).sort(function (a, b) { return a[key] - b[key]; }).slice(0, 5);
+      var r2 = sorted.map(function (p) { return [p.name, p.district, f2(p.spi), f2(p.cpi)]; });
+      return {
+        intent: 'SQL_METRICS',
+        text: r2.length ? ['The query returned ' + r2.length + ' row(s). Lowest ' + key.toUpperCase() + ': ' + sorted[0].name + ' at ' + f2(sorted[0][key]) + '.'] : ['No rows were returned.'],
+        table: r2.length ? table(['Project', 'District', 'SPI', 'CPI'], r2) : null,
+        sql: sqlFor('SELECT name, district, spi, cpi\nFROM vw_project_evm_summary\nWHERE ' + key + ' IS NOT NULL\nORDER BY ' + key + ' ASC\nLIMIT 5'),
+        sources: []
+      };
+    }
+
+    if (/(clearance|pending)/.test(t) && !/utili[sz]ation certificate|\buc\b/.test(t)) {
+      var cr2 = [];
+      (inn.length ? inn : vis).forEach(function (p) {
+        p.clearances.forEach(function (c) {
+          if (c.status !== 'APPROVED') cr2.push([p.name, CLR_LABEL[c.type] || c.type, c.status.replace('_', ' ').toLowerCase(), String(c.days)]);
+        });
+      });
+      return {
+        intent: 'SQL_METRICS',
+        text: cr2.length ? ['The query returned ' + cr2.length + ' clearance(s) that are not yet approved.'] : ['No pending clearances were returned.'],
+        table: cr2.length ? table(['Project', 'Clearance', 'Status', 'Days open'], cr2) : null,
+        sql: sqlFor('SELECT p.name, c.type, c.status, (current_date - c.applied_date) AS days_open\nFROM clearances c JOIN projects p USING (project_id)\nWHERE c.status <> \'APPROVED\''),
+        sources: []
+      };
+    }
+
+    if (/(budget|spend|spent|utili[sz]|released|sanction|how many|total|count|rank|state|district|expenditure)/.test(t)) {
+      var byDistrict = /district/.test(t) && !/state/.test(t);
+      var gk = byDistrict ? 'district' : 'state', groups = {};
+      vis.forEach(function (p) {
+        var g = groups[p[gk]] = groups[p[gk]] || { n: 0, b: 0, r: 0, u: 0 };
+        g.n++; g.b += p.budget; g.r += p.released; g.u += p.utilized;
+      });
+      var r3 = Object.keys(groups).map(function (k) {
+        var g = groups[k];
+        return { k: k, n: g.n, b: g.b, r: g.r, u: g.u, pct: g.r > 0 ? g.u / g.r * 100 : 0 };
+      }).sort(function (a, b) { return b.pct - a.pct; });
+      return {
+        intent: 'SQL_METRICS',
+        text: r3.length ? ['The query returned ' + r3.length + ' ' + gk + ' group(s). Highest utilisation: ' + r3[0].k + ' at ' + pct(r3[0].pct) + '.'] : ['No rows were returned.'],
+        table: r3.length ? table([gk.charAt(0).toUpperCase() + gk.slice(1), 'Projects', 'Sanctioned', 'Released', 'Utilised', 'Utilisation'], r3.map(function (x) { return [x.k, String(x.n), cr(x.b), cr(x.r), cr(x.u), pct(x.pct)]; })) : null,
+        sql: sqlFor('SELECT ' + gk + ', count(*) AS projects,\n       sum(sanctioned_budget) AS sanctioned,\n       sum(released) AS released, sum(utilized) AS utilized,\n       round(100 * sum(utilized) / nullif(sum(released), 0), 1) AS utilization_pct\nFROM vw_project_evm_summary\nGROUP BY ' + gk + '\nORDER BY utilization_pct DESC'),
+        sources: []
+      };
+    }
+
+    return {
+      intent: 'INSUFFICIENT_DATA',
+      text: ['I do not have enough data to answer that reliably, so I will not guess. I can answer about budgets and utilisation, SPI and CPI, at-risk projects, pending clearances, document-backed reasons for delay, and periodic reports within your jurisdiction.'],
+      sql: null, sources: []
+    };
+  }
+
+  function tableHtml(tb, idx) {
+    return '<div class="table-wrap"><table><thead><tr>' + tb.cols.map(function (c, i) {
+      return '<th scope="col"' + (i > 1 && /^[0-9₹]/.test(tb.rows[0][i] || '') ? ' class="num"' : '') + '>' + esc(c) + '</th>';
+    }).join('') + '</tr></thead><tbody>' + tb.rows.map(function (r) {
+      return '<tr>' + r.map(function (c, i) {
+        return '<td' + (i > 1 && /^[0-9₹]/.test(c || '') ? ' class="num"' : '') + '>' + esc(c) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>' +
+      '<p><button type="button" class="btn sm" data-export="' + idx + '">Export CSV</button></p>';
+  }
+
+  function botHtml(a) {
+    var idx = -1;
+    if (a.table) { exportsStore.push(a.table); idx = exportsStore.length - 1; }
+    var inspect = '<details class="inspect"><summary>Inspect SQL and sources</summary><div class="body">' +
+      '<p><strong>Intent:</strong> ' + esc(a.intent) + '</p>' +
+      (a.sql ? '<p><strong>Query shape:</strong></p><pre class="code">' + esc(a.sql) + '</pre><p class="meta">Illustrative. In Phase 2 the validated query runs on a read-only role with a 5 second timeout.</p>' : '<p class="meta">No SQL was executed for this answer.</p>') +
+      (a.retrieval ? '<p>' + esc(a.retrieval) + '</p>' : '') +
+      (a.sources && a.sources.length ? '<p><strong>Sources:</strong></p><ul>' + a.sources.map(function (d) { return '<li>' + esc(citation(d)) + '</li>'; }).join('') + '</ul>' : '<p class="meta">No documents were cited.</p>') +
+      '<p class="meta">Scope: ' + esc(user.label) + ' (' + visible.length + ' project(s)).</p></div></details>';
+    return '<div class="head"><span class="badge b-intent">' + esc(a.intent) + '</span></div>' +
+      a.text.map(function (s) {
+        return '<p>' + esc(s).replace(/\[([^\]]+?, p\. \d+)\]/g, '<span class="cite">[$1]</span>') + '</p>';
+      }).join('') +
+      (a.table ? tableHtml(a.table, idx) : '') + inspect;
+  }
+
+  function addMsg(cls, html) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    d.innerHTML = html;
+    $('#chat').appendChild(d);
+    $('#chat').scrollTop = $('#chat').scrollHeight;
+  }
+
+  function ask(q) {
+    q = q.trim();
+    if (!q) return;
+    addMsg('user', esc(q));
+    var a = answer(q);
+    addMsg('bot', botHtml(a));
+    if (a.action === 'report') {
+      activate('reports');
+      $('#rScope').value = 'ALL'; $('#rPeriod').value = 'monthly';
+      generateReport();
+    }
+  }
+
+  function resetChat() {
+    exportsStore = [];
+    $('#chat').innerHTML = '';
+    addMsg('bot', '<p>Hello. Ask me about the ' + visible.length + ' project(s) you can see. Every number I give comes from a query result or the deterministic risk engine.</p>');
+  }
+
+  /* ---------- reports ---------- */
+  function fillReportScopes() {
+    var sel = $('#rScope');
+    var opts = ['<option value="ALL">Whole jurisdiction</option>'];
+    uniq(visible.map(function (p) { return p.state; })).forEach(function (s) { opts.push('<option value="state:' + esc(s) + '">State: ' + esc(s) + '</option>'); });
+    uniq(visible.map(function (p) { return p.district; })).forEach(function (d) { opts.push('<option value="district:' + esc(d) + '">District: ' + esc(d) + '</option>'); });
+    sel.innerHTML = opts.join('');
+    $('#rOut').hidden = true; lastReport = '';
+  }
+
+  function generateReport() {
+    var scope = $('#rScope').value, period = $('#rPeriod').value;
+    var list = visible.filter(function (p) {
+      if (scope === 'ALL') return true;
+      var parts = scope.split(':'), k = parts[0], v = parts.slice(1).join(':');
+      return k === 'state' ? p.state === v : p.district === v;
+    });
+    var label = scope === 'ALL' ? 'Whole jurisdiction' : scope.replace(':', ': ');
+    var end = new Date(cfg.meta.asOf + 'T00:00:00Z'), start = new Date(end);
+    start.setUTCDate(end.getUTCDate() - (period === 'weekly' ? 7 : 30));
+    var iso = function (d) { return d.toISOString().slice(0, 10); };
+    var sum = function (k) { return list.reduce(function (a, p) { return a + p[k]; }, 0); };
+    var counts = { LOW: 0, MEDIUM: 0, HIGH: 0, CRITICAL: 0 };
+    list.forEach(function (p) { counts[p.sev]++; });
+    var rel = sum('released'), ut = sum('utilized');
+    var top = list.filter(function (p) { return p.sevRank > 0; }).sort(function (a, b) {
+      return b.sevRank - a.sevRank || (a.spi == null ? 9 : a.spi) - (b.spi == null ? 9 : b.spi);
+    });
+    var top5 = top.slice(0, 5);
+    var md = [];
+    md.push('# Project progress report: ' + label);
+    md.push('Period: ' + iso(start) + ' to ' + iso(end) + ' (' + period + '). Data snapshot as of ' + cfg.meta.asOf + '.');
+    md.push('Prepared for: ' + user.label + '.');
+    md.push('DEMO DATA: project records, financials, progress, risks, milestone dates, documents and recommendations are simulated; they are not official PMS data.');
+    md.push('');
+    md.push('## Executive summary');
+    if (!list.length) {
+      md.push('No projects are in scope.');
+    } else {
+      md.push(list.length + ' project(s) are in scope with a sanctioned budget of ' + cr(sum('budget')) + '. ' + cr(ut) + ' has been utilised against ' + cr(rel) + ' released' + (rel > 0 ? ' (' + pct(ut / rel * 100) + ')' : '') + '. Risk mix: ' + counts.LOW + ' low, ' + counts.MEDIUM + ' medium, ' + counts.HIGH + ' high, ' + counts.CRITICAL + ' critical.');
+      if (top5.length) md.push('The highest priority project is ' + top5[0].name + ' (' + SEV_LABEL[top5[0].sev] + '): ' + reasons(top5[0]).join('; ') + '.');
+    }
+    md.push('');
+    md.push('## KPI table');
+    md.push('| KPI | Value |');
+    md.push('| --- | --- |');
+    md.push('| Projects | ' + list.length + ' |');
+    md.push('| Sanctioned budget | ' + cr(sum('budget')) + ' |');
+    md.push('| Released | ' + cr(rel) + ' |');
+    md.push('| Utilised | ' + cr(ut) + ' |');
+    md.push('| Utilisation of released | ' + (rel > 0 ? pct(ut / rel * 100) : 'n/a') + ' |');
+    md.push('| Schedule risk flagged | ' + list.filter(function (p) { return p.flags.sched; }).length + ' |');
+    md.push('| Cost risk flagged | ' + list.filter(function (p) { return p.flags.cost; }).length + ' |');
+    md.push('| Governance risk flagged | ' + list.filter(function (p) { return p.flags.gov; }).length + ' |');
+    md.push('');
+    var milestoneRows = collectMilestones(list).filter(function (m) { return !isComplete(m); })
+      .sort(function (a, b) { return a.dueDate.localeCompare(b.dueDate); });
+    var overdueMilestones = milestoneRows.filter(function (m) { return m.dueDate < cfg.meta.asOf; });
+    md.push('## Milestones');
+    md.push(overdueMilestones.length + ' overdue milestone(s); ' + (milestoneRows.length - overdueMilestones.length) + ' upcoming.');
+    if (milestoneRows.length) {
+      md.push('| Project | Milestone | Due date | Status |');
+      md.push('| --- | --- | --- | --- |');
+      milestoneRows.forEach(function (m) {
+        md.push('| ' + m.project + ' | ' + m.milestone + ' | ' + displayDate(m.dueDate) + ' | ' + m.status.replace('_', ' ').toLowerCase() + (m.dueDate < cfg.meta.asOf ? ' (past due)' : '') + ' |');
+      });
+    } else { md.push('No milestone records are available in this demo scope.'); }
+    md.push('');
+    md.push('## Top 5 at-risk projects');
+    if (top5.length) {
+      md.push('| # | Project | District | Severity | SPI | CPI | Reasons |');
+      md.push('| --- | --- | --- | --- | --- | --- | --- |');
+      top5.forEach(function (p, i) {
+        md.push('| ' + (i + 1) + ' | ' + p.name + ' | ' + p.district + ' | ' + SEV_LABEL[p.sev] + ' | ' + f2(p.spi) + ' | ' + f2(p.cpi) + ' | ' + reasons(p).join('; ') + ' |');
+      });
+    } else { md.push('No project is flagged.'); }
+    md.push('');
+    md.push('## Recommended corrective actions');
+    var actionLines = [];
+    top5.forEach(function (p) {
+      recommend(p).slice(0, 2).forEach(function (r) {
+        actionLines.push('- **' + p.name + '** — ' + r.pb.title + ' (owner: ' + r.pb.owner +
+          '; SLA: ' + r.pb.sla + ' days). Trigger: ' + r.reason + '. Reference: ' + r.pb.sop + '.');
+      });
+    });
+    md.push(actionLines.length ? actionLines.join('\n') : 'No corrective actions are triggered for the projects in scope.');
+    md.push('');
+    md.push('## Clearance bottlenecks');
+    var bl = [];
+    list.forEach(function (p) {
+      p.clearances.forEach(function (c) {
+        if (c.status !== 'APPROVED') bl.push('- ' + p.name + ': ' + (CLR_LABEL[c.type] || c.type) + ', ' + c.status.replace('_', ' ').toLowerCase() + (c.days ? ' for ' + c.days + ' days' : ''));
+      });
+    });
+    md.push(bl.length ? bl.join('\n') : 'No pending clearances.');
+    md.push('');
+    md.push('## Flagged in this snapshot');
+    md.push(top.length ? top.map(function (p) { return '- ' + p.name + ' (' + SEV_LABEL[p.sev] + ')'; }).join('\n') : 'None.');
+    md.push('');
+    md.push('Period-over-period change in flags needs stored risk snapshots, which are not part of this prototype.');
+    md.push('');
+    md.push('## Citation appendix');
+    var cites = [];
+    top5.forEach(function (p) { docsFor(p).forEach(function (d) { var c = citation(d); if (cites.indexOf(c) === -1) cites.push(c); }); });
+    md.push(cites.length ? cites.map(function (c) { return '- ' + c; }).join('\n') : 'No supporting documents were found for the listed projects.');
+    lastReport = md.join('\n');
+    $('#rText').textContent = lastReport;
+    $('#rOut').hidden = false;
+  }
+
+  /* ---------- tabs ---------- */
+  var TAB_IDS = ['overview', 'workbench', 'intelligence'];
+  function activate(id) {
+    if (id === 'copilot' || id === 'reports') id = 'intelligence';
+    TAB_IDS.forEach(function (t) {
+      var on = t === id;
+      $('#tab-' + t).setAttribute('aria-selected', on ? 'true' : 'false');
+      $('#tab-' + t).tabIndex = on ? 0 : -1;
+      $('#' + t).hidden = !on;
+    });
+  }
+
+  /* ---------- user switching ---------- */
+  function setUser(id) {
+    user = cfg.users.filter(function (u) { return u.id === id; })[0] || cfg.users[0];
+    visible = ALL.filter(function (p) { return inScope(p, user); });
+    $('#userSel').value = user.id;
+    $('#addProjectBtn').hidden = user.role !== 'STATE_ADMIN';
+    renderKpis(); renderFilters(); renderOfficialProjects(); renderTable(); fillReportScopes(); resetChat();
+    if (!$('#drawer').hidden) closeDrawer();
+  }
+
+  var AUTH_ACCOUNTS = {
+    'admin@tourism.gov.in': 'u1',
+    'up@tourism.gov.in': 'u2',
+    'varanasi@tourism.gov.in': 'u3'
+  };
+  var DEMO_PASSWORD = 'tourism123';
+
+  function showAuth() {
+    $('#authScreen').hidden = false;
+    document.body.classList.add('auth-open');
+    $('#authEmail').focus();
+  }
+  function hideAuth() {
+    $('#authScreen').hidden = true;
+    document.body.classList.remove('auth-open');
+  }
+  function readSession() {
+    try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function startSession(id) {
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify({ userId: id, startedAt: new Date().toISOString() }));
+    setUser(id);
+    hideAuth();
+  }
+  function signOut() {
+    sessionStorage.removeItem(SESSION_KEY);
+    showAuth();
+  }
+
+  function openProjectForm(project) {
+    $('#projectDialogTitle').textContent = project ? 'Edit project' : 'Add project';
+    $('#projectId').value = project ? project.id : '';
+    $('#projectCode').value = project ? project.code : '';
+    $('#projectName').value = project ? project.name : '';
+    $('#projectState').value = project ? project.state : '';
+    $('#projectDistrict').value = project ? project.district : '';
+    $('#projectCircuit').value = project ? project.circuit : '';
+    $('#projectCategory').value = project ? project.category : 'Heritage';
+    $('#projectBudget').value = project ? project.budget : '';
+    $('#projectReleased').value = project ? project.released : '';
+    $('#projectUtilized').value = project ? project.utilized : '';
+    $('#projectPlanned').value = project ? project.planned : '';
+    $('#projectProgress').value = project ? project.progress : '';
+    $('#projectSlip').value = project ? project.slip : '';
+    $('#projectContractor').value = project ? (project.contractor || '') : '';
+    $('#projectUcDays').value = project ? (project.ucDays || 0) : 0;
+    $('#projectUcSubmitted').checked = project ? !!project.ucSubmitted : false;
+    $('#projectDialog').showModal();
+  }
+
+  function closeProjectForm() {
+    if ($('#projectDialog').open) $('#projectDialog').close();
+  }
+
+  function saveProjectForm(e) {
+    e.preventDefault();
+    var id = $('#projectId').value;
+    var project = {
+      id: id || 'CUST-' + Date.now().toString(36).toUpperCase(),
+      code: $('#projectCode').value.trim(),
+      name: $('#projectName').value.trim(),
+      state: $('#projectState').value.trim(),
+      district: $('#projectDistrict').value.trim(),
+      circuit: $('#projectCircuit').value.trim(),
+      category: $('#projectCategory').value,
+      budget: Number($('#projectBudget').value),
+      released: Number($('#projectReleased').value),
+      utilized: Number($('#projectUtilized').value),
+      planned: Number($('#projectPlanned').value),
+      progress: Number($('#projectProgress').value),
+      slip: Number($('#projectSlip').value),
+      contractor: $('#projectContractor').value.trim(),
+      ucSubmitted: $('#projectUcSubmitted').checked,
+      ucDays: Number($('#projectUcDays').value),
+      clearances: [],
+      milestones: []
+    };
+    var customs = readCustomProjects();
+    var index = customs.findIndex(function (p) { return p.id === project.id; });
+    if (index >= 0) customs[index] = project;
+    else customs.push(project);
+    writeCustomProjects(customs);
+
+    var existing = ALL.findIndex(function (p) { return p.id === project.id; });
+    if (existing >= 0) ALL[existing] = project;
+    else ALL.push(project);
+    enrich(project);
+    closeProjectForm();
+    setUser(user.id);
+    toast(id ? 'Project updated' : 'Project added');
+  }
+
+  function deleteCustomProject(id) {
+    if (!window.confirm('Delete this custom project?')) return;
+    writeCustomProjects(readCustomProjects().filter(function (p) { return p.id !== id; }));
+    ALL = ALL.filter(function (p) { return p.id !== id; });
+    closeDrawer();
+    setUser(user.id);
+    toast('Project deleted');
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    $('#authForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = $('#authEmail').value.trim().toLowerCase();
+      var password = $('#authPassword').value;
+      var id = AUTH_ACCOUNTS[email];
+      if (!id || password !== DEMO_PASSWORD) {
+        $('#authError').textContent = 'The email or password is not valid for a demo account.';
+        $('#authError').hidden = false;
+        return;
+      }
+      $('#authError').hidden = true;
+      startSession(id);
+    });
+    $('#logoutBtn').addEventListener('click', signOut);
+    $('#addProjectBtn').addEventListener('click', function () { openProjectForm(null); });
+    $('#projectDialogClose').addEventListener('click', closeProjectForm);
+    $('#projectCancel').addEventListener('click', closeProjectForm);
+    $('#projectForm').addEventListener('submit', saveProjectForm);
+
+    $('#heroProjects').addEventListener('click', function () {
+      activate('workbench');
+      $('#workbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('#heroAsk').addEventListener('click', function () {
+      activate('copilot');
+      $('#copilot').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $('#askInput').focus({ preventScroll: true });
+    });
+    $('#userSel').innerHTML = cfg.users.map(function (u) { return '<option value="' + esc(u.id) + '">' + esc(u.label) + '</option>'; }).join('');
+    $('#userSel').addEventListener('change', function (e) { setUser(e.target.value); });
+    ['fSev', 'fState', 'fCat'].forEach(function (id) { $('#' + id).addEventListener('change', renderTable); });
+    $('#fText').addEventListener('input', renderTable);
+
+    $('#projectGrid').addEventListener('click', function (e) {
+      var button = e.target.closest('[data-open]');
+      if (button) openDrawer(button.dataset.open);
+    });
+    $('#milestoneList').addEventListener('click', function (e) {
+      var button = e.target.closest('[data-project-id]');
+      if (button) openDrawer(button.dataset.projectId);
+    });
+    $('#drawer').addEventListener('click', onDrawerClick);
+    $('#scrim').addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', trapFocus);
+
+    $('#tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('[role="tab"]');
+      if (b) activate(b.id.replace('tab-', ''));
+    });
+    $('#tabs').addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var cur = TAB_IDS.indexOf(document.activeElement.id.replace('tab-', ''));
+      if (cur < 0) return;
+      var next = (cur + (e.key === 'ArrowRight' ? 1 : TAB_IDS.length - 1)) % TAB_IDS.length;
+      activate(TAB_IDS[next]);
+      $('#tab-' + TAB_IDS[next]).focus();
+    });
+
+    $('#chips').innerHTML = SUGGESTIONS.map(function (s) { return '<button type="button" class="chip">' + esc(s) + '</button>'; }).join('');
+    $('#chips').addEventListener('click', function (e) {
+      var c = e.target.closest('.chip');
+      if (c) ask(c.textContent);
+    });
+    $('#askForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = $('#askInput').value;
+      $('#askInput').value = '';
+      ask(v);
+    });
+    $('#chat').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-export]');
+      if (!b) return;
+      var tb = exportsStore[+b.dataset.export];
+      if (!tb) return;
+      var csv = [tb.cols].concat(tb.rows).map(function (r) {
+        return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+      }).join('\n');
+      download('tpms-answer.csv', csv, 'text/csv;charset=utf-8');
+    });
+
+    $('#rGen').addEventListener('click', generateReport);
+    $('#rDown').addEventListener('click', function () {
+      if (lastReport) download('tpms-report-' + cfg.meta.asOf + '.md', lastReport, 'text/markdown;charset=utf-8');
+    });
+    $('#rCopy').addEventListener('click', function () {
+      if (!lastReport) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastReport).then(function () { toast('Report copied'); }, function () { toast('Copy was blocked by the browser'); });
+      } else { toast('Copy is not available in this browser'); }
+    });
+    $('#rPrint').addEventListener('click', function () { window.print(); });
+  }
+
+  /* ---------- boot ---------- */
+  loadData().then(function () {
+    ALL.forEach(enrich);
+    wire();
+    var session = readSession();
+    var sessionUser = session && cfg.users.some(function (u) { return u.id === session.userId; });
+    if (sessionUser) {
+      setUser(session.userId);
+      hideAuth();
+    } else {
+      showAuth();
+    }
+  }).catch(function (e) {
+    var n = $('#notice');
+    n.className = 'banner warn';
+    n.textContent = 'Could not load the app configuration or official project references (' + e.message + '). Open this folder through a local web server, for example run "python3 -m http.server 8000" in it and visit http://localhost:8000.';
+    $('#main').hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{
+  "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155163&reg=48&lang=2",
+  "projects": [
+    {
+      "id": "kashi-vishwanath-dham",
+      "name": "Shri Kashi Vishwanath Dham",
+      "scheme": "PRASHAD",
+      "state": "Uttar Pradesh",
+      "status": "Inaugurated 13 December 2021",
+      "image": "assets/kashi-vishwanath-dham-context.webp",
+      "imageAlt": "Ganga Dwar gateway to the Kashi Vishwanath Temple corridor in Varanasi",
+      "photoCaption": "Exact project-area location image. This shows the completed corridor setting, not a construction-progress record.",
+      "photoCredit": "Wikimedia Commons, CC BY-SA 4.0",
+      "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Ganga_Dwar,_Gateway_of_Corridor_of_Kashi_Vishwanath_Temple,_Varanasi.webp",
+      "mapPhotoSearch": "Shri Kashi Vishwanath Dham, Varanasi",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1780884&reg=48&lang=2"
+    },
+    {
+      "id": "andaman-swadesh-darshan-coastal-circuit",
+      "name": "Development of Long Island, Ross Smith Island, Neil Island, Havelock Island, Baratang Island and Port Blair",
+      "scheme": "Swadesh Darshan, Coastal Circuit",
+      "state": "Andaman & Nicobar Islands",
+      "sanctionYear": "2016-17",
+      "sanctionedAmount": 27.57,
+      "image": "assets/havelock-island-context.jpg",
+      "imageAlt": "Mangrove-lined beach on Havelock Island, Andaman and Nicobar Islands",
+      "photoCaption": "Location context for the Coastal Circuit. This is not a verified photo of funded project facilities or construction progress.",
+      "photoCredit": "Wikimedia Commons, CC BY 4.0",
+      "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Mangrove_tree_on_the_beach,_Andaman_Islands.jpg",
+      "mapPhotoSearch": "Long Island tourism facilities, Andaman and Nicobar Islands",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155163&reg=48&lang=2"
+    },
+    {
+      "id": "andhra-coastal-circuit",
+      "name": "Development of Kakinada, Hope Island, Coringa Wildlife Sanctuary, Passarlapudi, Aduru, S. Yanam and Kotipally",
+      "scheme": "Swadesh Darshan, Coastal Circuit",
+      "state": "Andhra Pradesh",
+      "sanctionYear": "2014-15",
+      "sanctionedAmount": 67.83,
+      "image": "assets/coringa-wildlife-sanctuary-context.jpg",
+      "imageAlt": "Wooden bridge through mangrove forest in the Coringa Wildlife Sanctuary",
+      "photoCaption": "Exact location context for the Kakinada coastal circuit. This is not a verified photo of funded project facilities or construction progress.",
+      "photoCredit": "Wikimedia Commons, CC BY-SA 4.0",
+      "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:A_bridge_to_leftside_at_the_Entrance_of_Coringa_Forest.jpg",
+      "mapPhotoSearch": "Kakinada coastal tourism circuit facilities, Andhra Pradesh",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155163&reg=48&lang=2"
+    },
+    {
+      "id": "amaravati-prashad",
+      "name": "Development of Amaravati Town, Guntur District as a Tourist Destination",
+      "scheme": "PRASHAD",
+      "state": "Andhra Pradesh",
+      "sanctionYear": "2015-16",
+      "sanctionedAmount": 27.77,
+      "image": "assets/amaravati-location-context.jpg",
+      "imageAlt": "APCRDA head office under construction in Amaravati",
+      "photoCaption": "Amaravati location and construction context. This is not a verified photo of the sanctioned PRASHAD tourism facilities.",
+      "photoCredit": "Wikimedia Commons, CC BY-SA 4.0",
+      "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:APCRDA_Head_Office_under_construction_in_Amaravati.jpg",
+      "mapPhotoSearch": "Amaravati tourism project, Guntur District, Andhra Pradesh",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155163&reg=48&lang=2"
+    },
+    {
+      "id": "tripura-sundari-prashad",
+      "name": "Development of Tripura Sundari Temple, Udaipur",
+      "scheme": "PRASHAD",
+      "state": "Tripura",
+      "sanctionYear": "2020-21",
+      "sanctionedAmount": 34.43,
+      "image": "assets/tripura-sundari-temple-project.jpg",
+      "imageAlt": "Aerial view of Tripura Sundari Temple, shown in a PIB feature about the PRASHAD redevelopment project",
+      "photoCaption": "Temple site shown in the official project feature. This is not a construction-progress image.",
+      "photoCredit": "Press Information Bureau, Government of India",
+      "mapPhotoSearch": "Tripura Sundari Temple, Udaipur, Tripura",
+      "sourceUrl": "https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=155254&reg=48&lang=2"
+    },
+    {
+      "id": "varanasi-phase-one-prashad",
+      "name": "Development of Varanasi - Phase I",
+      "scheme": "PRASHAD",
+      "state": "Uttar Pradesh",
+      "sanctionYear": "2015-16",
+      "sanctionedAmount": 18.73,
+      "image": "assets/varanasi-ghats-context.jpg",
+      "imageAlt": "Dashashwamedh Ghat and the riverfront in Varanasi",
+      "photoCaption": "Varanasi riverfront location context. This is not a verified photo of funded Phase I project facilities or construction progress.",
+      "photoCredit": "Wikimedia Commons",
+      "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:DASHASHWAMEDH_GHAT,_VARANASI.jpg",
+      "mapPhotoSearch": "Varanasi PRASHAD tourism project sites, Uttar Pradesh",
+      "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2155163&reg=48&lang=2"
+    }
+  ]
+}

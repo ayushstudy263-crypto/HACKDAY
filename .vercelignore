@@ -1,0 +1,10 @@
+.venv/
+.vercel/
+node_modules/
+backend/
+docs/
+portal/
+supabase/
+__pycache__/
+.env*
+*.py[cod]
