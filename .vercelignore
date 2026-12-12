@@ -5,6 +5,15 @@ backend/
 docs/
 portal/
 supabase/
+.github/
+tools/
+open-source/
+README.md
+DEPLOYMENT.md
+PRD.md
+TECH.md
+.gitignore
+.vercelignore
 __pycache__/
 .env*
 *.py[cod]

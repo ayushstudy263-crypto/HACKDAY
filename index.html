@@ -228,7 +228,7 @@
       <label>State<input id="projectState" required placeholder="State or Union Territory"></label>
       <label>District<input id="projectDistrict" required placeholder="District"></label>
       <label>Tourism circuit<input id="projectCircuit" required placeholder="Heritage Circuit"></label>
-      <label>Category<select id="projectCategory"><option>Heritage</option><option>Eco-Tourism</option><option>Wayside Amenity</option><option>Transport Hub</option><option>Visitor Facilities</option><option>Pilgrim Circuit</option><option>Wildlife</option><option>Infrastructure</option></select></label>
+      <label>Category<select id="projectCategory"><option>Heritage</option><option>Eco-Tourism</option><option>Wayside Amenity</option><option>Transport Hub</option><option>Visitor Facilities</option><option>Interpretation Centre</option><option>Public Realm</option><option>Community Tourism</option><option>Pilgrim Circuit</option><option>Wildlife</option><option>Infrastructure</option></select></label>
       <label>Sanctioned budget (₹ Cr)<input id="projectBudget" type="number" min="0" step="0.01" required></label>
       <label>Released (₹ Cr)<input id="projectReleased" type="number" min="0" step="0.01" required></label>
       <label>Utilised (₹ Cr)<input id="projectUtilized" type="number" min="0" step="0.01" required></label>
@@ -238,7 +238,24 @@
       <label>Contractor<input id="projectContractor" placeholder="Contractor or executing agency"></label>
       <label>UC pending (days)<input id="projectUcDays" type="number" min="0" step="1" value="0"></label>
       <label class="check-label"><input id="projectUcSubmitted" type="checkbox"> Utilisation certificate submitted</label>
+      <label>Location reference photo
+        <select id="projectPhotoRef"><option value="">No photo reference</option></select>
+        <span class="form-hint">Optional. Photos are illustrative location references, not evidence of project work.</span>
+      </label>
+      <fieldset class="project-extra-section">
+        <legend>Clearances</legend>
+        <p class="form-hint">Record each clearance type, status and days open. Leave empty when none apply.</p>
+        <div id="projectClearances" class="project-repeat-list"></div>
+        <button type="button" class="btn sm project-add-row" id="addClearanceBtn">+ Add clearance</button>
+      </fieldset>
+      <fieldset class="project-extra-section">
+        <legend>Milestones</legend>
+        <p class="form-hint">Add milestone names, due dates and current statuses. Leave empty when none are scheduled.</p>
+        <div id="projectMilestones" class="project-repeat-list"></div>
+        <button type="button" class="btn sm project-add-row" id="addMilestoneBtn">+ Add milestone</button>
+      </fieldset>
     </div>
+    <p class="project-form-error" id="projectFormError" role="alert" hidden></p>
     <footer class="project-dialog-actions">
       <button type="button" class="btn" id="projectCancel">Cancel</button>
       <button type="submit" class="btn primary">Save project</button>
@@ -267,7 +284,7 @@
   var SEV = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
   var SEV_LABEL = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High', CRITICAL: 'Critical' };
   var DOC_LABEL = { DPR: 'DPR', INSPECTION_NOTE: 'Inspection', CONTRACTOR_LETTER: 'Contractor letter', UTILIZATION_CERT: 'UC', SOP: 'SOP' };
-  var CLR_LABEL = { FOREST: 'Forest', ASI_HERITAGE: 'ASI heritage', REVENUE_LAND: 'Revenue land', POLLUTION: 'Pollution', MUNICIPAL: 'Municipal' };
+  var CLR_LABEL = { FOREST: 'Forest', ASI_HERITAGE: 'ASI heritage', REVENUE_LAND: 'Revenue land', POLLUTION: 'Pollution', MUNICIPAL: 'Municipal', COASTAL: 'Coastal' };
   var LOG_KEY = 'tpms.actionLogs.v1';
   var CUSTOM_PROJECTS_KEY = 'tpms.customProjects.v1';
   var SESSION_KEY = 'tpms.session.v1';
@@ -596,7 +613,7 @@
   }
 
   function projectPhotoMarkup(p, inDrawer) {
-    var photo = PROJECT_IMAGES[p.id];
+    var photo = PROJECT_IMAGES[p.photoRefId || p.id];
     if (!photo) return '<div class="project-photo-missing" role="note">No location reference photo is mapped to this project.</div>';
     return '<figure class="project-photo' + (inDrawer ? ' project-photo-detail' : '') + '">' +
       '<img src="' + esc(photo.image) + '" alt="' + esc(photo.alt) + '" loading="lazy" decoding="async">' +
@@ -1182,6 +1199,8 @@
 
   function openProjectForm(project) {
     $('#projectDialogTitle').textContent = project ? 'Edit project' : 'Add project';
+    $('#projectFormError').hidden = true;
+    $('#projectFormError').textContent = '';
     $('#projectId').value = project ? project.id : '';
     $('#projectCode').value = project ? project.code : '';
     $('#projectName').value = project ? project.name : '';
@@ -1198,7 +1217,60 @@
     $('#projectContractor').value = project ? (project.contractor || '') : '';
     $('#projectUcDays').value = project ? (project.ucDays || 0) : 0;
     $('#projectUcSubmitted').checked = project ? !!project.ucSubmitted : false;
+    var photoSelect = $('#projectPhotoRef');
+    photoSelect.innerHTML = '<option value="">No photo reference</option>' +
+      Object.keys(PROJECT_IMAGES).sort(function (a, b) {
+        return PROJECT_IMAGES[a].locationTitle.localeCompare(PROJECT_IMAGES[b].locationTitle);
+      }).map(function (id) {
+        return '<option value="' + esc(id) + '">' + esc(PROJECT_IMAGES[id].locationTitle) + '</option>';
+      }).join('');
+    photoSelect.value = project ? (project.photoRefId || (PROJECT_IMAGES[project.id] ? project.id : '')) : '';
+    $('#projectClearances').innerHTML = '';
+    $('#projectMilestones').innerHTML = '';
+    (project && Array.isArray(project.clearances) ? project.clearances : []).forEach(addClearanceRow);
+    (project && Array.isArray(project.milestones) ? project.milestones : []).forEach(addMilestoneRow);
     $('#projectDialog').showModal();
+  }
+
+  var clearanceTypes = ['ASI_HERITAGE', 'COASTAL', 'FOREST', 'MUNICIPAL', 'POLLUTION', 'REVENUE_LAND'];
+  var clearanceStatuses = ['APPLIED', 'APPROVED', 'OBJECTION', 'UNDER_REVIEW'];
+  var milestoneStatuses = ['PENDING', 'IN_PROGRESS', 'COMPLETED'];
+
+  function addClearanceRow(clearance) {
+    var row = document.createElement('div');
+    row.className = 'project-repeat-row';
+    row.innerHTML =
+      '<label>Clearance type<select data-clearance="type">' +
+      clearanceTypes.map(function (type) {
+        return '<option value="' + type + '">' + esc(CLR_LABEL[type] || type) + '</option>';
+      }).join('') + '</select></label>' +
+      '<label>Status<select data-clearance="status">' +
+      clearanceStatuses.map(function (status) {
+        return '<option value="' + status + '">' + esc(status.replace('_', ' ').toLowerCase()) + '</option>';
+      }).join('') + '</select></label>' +
+      '<label>Days open<input data-clearance="days" type="number" min="0" step="1" required></label>' +
+      '<button type="button" class="btn sm project-remove-row" data-remove-row aria-label="Remove clearance">Remove</button>';
+    row.querySelector('[data-clearance="type"]').value = clearance ? clearance.type : 'FOREST';
+    row.querySelector('[data-clearance="status"]').value = clearance ? clearance.status : 'APPLIED';
+    row.querySelector('[data-clearance="days"]').value = clearance ? clearance.days : 0;
+    $('#projectClearances').appendChild(row);
+  }
+
+  function addMilestoneRow(milestone) {
+    var row = document.createElement('div');
+    row.className = 'project-repeat-row milestone-form-row';
+    row.innerHTML =
+      '<label>Milestone name<input data-milestone="name" type="text" required maxlength="160" placeholder="e.g. Visitor centre handover"></label>' +
+      '<label>Due date<input data-milestone="dueDate" type="date" required></label>' +
+      '<label>Status<select data-milestone="status">' +
+      milestoneStatuses.map(function (status) {
+        return '<option value="' + status + '">' + esc(status.replace('_', ' ').toLowerCase()) + '</option>';
+      }).join('') + '</select></label>' +
+      '<button type="button" class="btn sm project-remove-row" data-remove-row aria-label="Remove milestone">Remove</button>';
+    row.querySelector('[data-milestone="name"]').value = milestone ? milestone.name : '';
+    row.querySelector('[data-milestone="dueDate"]').value = milestone ? milestone.dueDate : '';
+    row.querySelector('[data-milestone="status"]').value = milestone ? milestone.status : 'PENDING';
+    $('#projectMilestones').appendChild(row);
   }
 
   function closeProjectForm() {
@@ -1208,31 +1280,73 @@
   function saveProjectForm(e) {
     e.preventDefault();
     var id = $('#projectId').value;
+    var code = $('#projectCode').value.trim();
+    var budget = Number($('#projectBudget').value);
+    var released = Number($('#projectReleased').value);
+    var utilized = Number($('#projectUtilized').value);
+    var error = $('#projectFormError');
+    function rejectProject(message) {
+      error.textContent = message;
+      error.hidden = false;
+      error.scrollIntoView({ block: 'nearest' });
+    }
+    if (ALL.some(function (p) { return p.id !== id && p.code.toLowerCase() === code.toLowerCase(); })) {
+      rejectProject('That project code is already in use. Choose a unique project code.');
+      return;
+    }
+    if (released > budget || utilized > released) {
+      rejectProject('Funding amounts must satisfy utilised ≤ released ≤ sanctioned budget.');
+      return;
+    }
+    var clearances = Array.prototype.map.call($('#projectClearances').children, function (row) {
+      return {
+        type: row.querySelector('[data-clearance="type"]').value,
+        status: row.querySelector('[data-clearance="status"]').value,
+        days: Number(row.querySelector('[data-clearance="days"]').value)
+      };
+    });
+    var milestones = Array.prototype.map.call($('#projectMilestones').children, function (row) {
+      return {
+        name: row.querySelector('[data-milestone="name"]').value.trim(),
+        dueDate: row.querySelector('[data-milestone="dueDate"]').value,
+        status: row.querySelector('[data-milestone="status"]').value
+      };
+    });
+    if (milestones.some(function (m) { return !m.name || !m.dueDate; })) {
+      rejectProject('Each milestone needs a name and a due date.');
+      return;
+    }
     var project = {
-      id: id || 'CUST-' + Date.now().toString(36).toUpperCase(),
-      code: $('#projectCode').value.trim(),
+      id: id || 'CUST-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase(),
+      code: code,
       name: $('#projectName').value.trim(),
       state: $('#projectState').value.trim(),
       district: $('#projectDistrict').value.trim(),
       circuit: $('#projectCircuit').value.trim(),
       category: $('#projectCategory').value,
-      budget: Number($('#projectBudget').value),
-      released: Number($('#projectReleased').value),
-      utilized: Number($('#projectUtilized').value),
+      budget: budget,
+      released: released,
+      utilized: utilized,
       planned: Number($('#projectPlanned').value),
       progress: Number($('#projectProgress').value),
       slip: Number($('#projectSlip').value),
       contractor: $('#projectContractor').value.trim(),
       ucSubmitted: $('#projectUcSubmitted').checked,
       ucDays: Number($('#projectUcDays').value),
-      clearances: [],
-      milestones: []
+      clearances: clearances,
+      milestones: milestones,
+      photoRefId: $('#projectPhotoRef').value || null
     };
     var customs = readCustomProjects();
     var index = customs.findIndex(function (p) { return p.id === project.id; });
     if (index >= 0) customs[index] = project;
     else customs.push(project);
-    writeCustomProjects(customs);
+    try {
+      writeCustomProjects(customs);
+    } catch (storageError) {
+      rejectProject('Could not save this project in this browser. Check available local storage and try again.');
+      return;
+    }
 
     var existing = ALL.findIndex(function (p) { return p.id === project.id; });
     if (existing >= 0) ALL[existing] = project;
@@ -1272,6 +1386,12 @@
     $('#projectDialogClose').addEventListener('click', closeProjectForm);
     $('#projectCancel').addEventListener('click', closeProjectForm);
     $('#projectForm').addEventListener('submit', saveProjectForm);
+    $('#addClearanceBtn').addEventListener('click', function () { addClearanceRow(null); });
+    $('#addMilestoneBtn').addEventListener('click', function () { addMilestoneRow(null); });
+    $('#projectForm').addEventListener('click', function (e) {
+      var removeButton = e.target.closest('[data-remove-row]');
+      if (removeButton) removeButton.closest('.project-repeat-row').remove();
+    });
 
     $('#heroProjects').addEventListener('click', function () {
       activate('workbench');
